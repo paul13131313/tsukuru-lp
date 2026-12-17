@@ -11,7 +11,7 @@ const ALLOWED_ORIGINS = [
 
 const CLAUDE_API_URL = 'https://api.anthropic.com/v1/messages';
 const MODEL = 'claude-haiku-4-5-20251001';
-const ARTICLE_MODEL = 'claude-sonnet-4-20250514';
+const ARTICLE_MODEL = 'claude-sonnet-5-5';
 const RESEND_API_URL = 'https://api.resend.com/emails';
 const RESEND_BROADCAST_URL = 'https://api.resend.com/broadcasts';
 const RESEND_AUDIENCES_URL = 'https://api.resend.com/audiences';
@@ -662,6 +662,7 @@ ${revisionInstructions}` : ''}`;
       },
       body: JSON.stringify({
         model: ARTICLE_MODEL,
+        thinking: { type: 'between_tools' },
         max_tokens: 16000,
         system: systemPrompt,
         messages: [{ role: 'user', content: userPrompt }],
